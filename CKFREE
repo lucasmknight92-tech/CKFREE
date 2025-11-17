@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Official countdown to Chris Knight's release on March 24, 2026. Free Chris Knight."/>
+  <title>Free Chris Knight | Release Countdown</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏰</text></svg>">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@400;600&display=swap');
+
+    :root {
+      --bg: #0f0c29;
+      --accent: #ff3366;
+      --text: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: rgba(0,0,0,0.3);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4.5rem;
+      margin: 0.5rem 0;
+      text-shadow: 0 0 30px rgba(255,51,102,0.6);
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      opacity: 0.9;
+    }
+
+    main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
+
+    .countdown {
+      display: flex;
+      gap: 2rem;
+      margin: 3rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .block {
+      background: rgba(0,0,0,0.5);
+      padding: 1.5rem 2rem;
+      border-radius: 20px;
+      min-width: 140px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4rem;
+      display: block;
+    }
+
+    .label {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .finished {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 6rem;
+      color: var(--accent);
+      text-shadow: 0 0 40px var(--accent);
+    }
+
+    .about {
+      max-width: 800px;
+      text-align: center;
+      background: rgba(0,0,0,0.3);
+      padding: 3rem;
+      border-radius: 20px;
+      margin: 2rem;
+      line-height: 1.8;
+    }
+
+    .share-buttons {
+      margin: 3rem 0;
+    }
+
+    .share-buttons a {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      padding: 12px 20px;
+      margin: 0 10px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 3rem; }
+      .countdown { gap: 1rem; }
+      .number { font-size: 3rem; }
+      .finished { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="https://x.com" target="_blank">Twitter/X</a>
+    </nav>
+    <h1>Chris Knight<br>Release Countdown!</h1>
+    <p class="subtitle">March 24, 2026 – Freedom Day</p>
+  </header>
+
+  <main>
+    <div class="countdown" id="countdown">
+      <div class="block"><span class="number" id="days">00</span><span class="label">Days</span></div>
+      <div class="block"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+      <div class="block"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+      <div class="block"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+    </div>
+
+    <div class="about" id="about">
+      <h2>About Chris Knight</h2>
+      <p>Chris Knight was wrongfully convicted and has been fighting for justice ever since. After years of appeals, his release date has finally been set for <strong>March 24, 2026</strong>. This countdown marks the moment he walks free.</p>
+      <p>Join us in counting down the final days until justice is served.</p>
+    </div>
+
+    <div class="share-buttons">
+      <a href="https://twitter.com/intent/tweet?text=Counting%20down%20to%20Chris%20Knight%27s%20release%20March%2024%2C%202026!%20https://yourdomain.com" target="_blank">Share on X</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https://yourdomain.com" target="_blank">Share on Facebook</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Free Chris Knight Movement • All rights reserved
+  </footer>
+
+  <script>
+    const targetDate = new Date("2026-03-24T00:00:00").getTime();
+    const countdownEl = document.getElementById("countdown");
+
+    function update() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        countdownEl.innerHTML = '<div class="finished">HE\'S FREE!</div>';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000*60*60*24));
+      const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+      const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+      const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+      document.getElementById("days").textContent = days.toString().padStart(2,"0");
+      document.getElementById("hours").textContent = hours.toString().padStart(2,"0");
+      document.getElementById("minutes").textContent = minutes.toString().padStart(2,"0");
+      document.getElementById("seconds").textContent = seconds.toString().padStart(2,"0");
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
